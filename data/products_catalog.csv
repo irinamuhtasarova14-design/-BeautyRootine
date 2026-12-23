@@ -1,0 +1,81 @@
+name,brand,price,picture,skin_type,cruelty_free,country
+Увлажняющий тонер с центеллой,SKIN1004,1450,skin1004_toner.jpg,sensitive,True,Korea
+Успокаивающая сыворотка с зеленым чаем,Beauty of Joseon,1390,boj_serum.jpg,combo,True,Korea
+Крем с муцином улитки Advanced Snail 92,COSRX,1850,cosrx_snail.jpg,dry,True,Korea
+Пенка для умывания с салициловой кислотой,COSRX,990,cosrx_cleanser.jpg,oily,True,Korea
+Гидрофильное масло с экстрактом хауттюйнии,Anua,1950,anua_oil.jpg,combo,True,Korea
+Увлажняющий крем с березовым соком,ROUND LAB,2100,roundlab_cream.jpg,dry,True,Korea
+Солнцезащитный крем Relief Sun SPF50+,Beauty of Joseon,1690,boj_spf.jpg,all,True,Korea
+Очищающий гель с низким pH,COSRX,950,cosrx_goodmorning.jpg,oily,True,Korea
+Тонер с прополисом и медом,COSRX,1550,cosrx_propolis.jpg,normal,True,Korea
+Ампула с центеллой мадагаскарской,SKIN1004,1790,skin1004_ampoule.jpg,sensitive,True,Korea
+Ночная маска с водой горных источников,Laneige,2450,laneige_mask.jpg,dry,False,Korea
+Эссенция с галактомисисом,Manyo,2300,manyo_essence.jpg,normal,True,Korea
+Успокаивающий гель с алоэ вера 99%,Holika Holika,690,holika_aloe.jpg,all,False,Korea
+Пилинг-скатка с целлюлозой и яблоком,Mizon,890,mizon_peeling.jpg,combo,False,Korea
+Крем для век с женьшенем и ретиналем,Beauty of Joseon,1750,boj_eye.jpg,dry,True,Korea
+Тонер-пэды с экстрактом хауттюйнии 77%,Anua,2150,anua_pads.jpg,sensitive,True,Korea
+Гидрофильное масло Pure Cleansing Oil,Manyo,2250,manyo_oil.jpg,all,True,Korea
+Увлажняющий тонер Dokdo Toner,ROUND LAB,1650,roundlab_toner.jpg,sensitive,True,Korea
+Крем с пантенолом и мадекассосидом,Purito,1600,purito_cream.jpg,sensitive,True,Korea
+Солнцезащитный крем без отдушек SPF50+,Purito,1590,purito_spf.jpg,all,True,Korea
+Сыворотка с витамином С и юдзу,Some By Mi,1490,somebymi_vitc.jpg,normal,True,Korea
+Тонер с AHA-BHA-PHA кислотами 30 Days,Some By Mi,1350,somebymi_aha.jpg,oily,True,Korea
+Очищающая пенка с зеленым чаем,Innisfree,920,innisfree_foam.jpg,oily,False,Korea
+Сыворотка с семенами зеленого чая,Innisfree,2190,innisfree_serum.jpg,combo,False,Korea
+Крем с коллагеном увлажняющий,Mizon,1290,mizon_collagen.jpg,dry,False,Korea
+Эссенция с муцином улитки 96%,COSRX,1720,cosrx_essence.jpg,dry,True,Korea
+Глиняная маска для сужения пор с полынью,Isntree,1480,isntree_mask.jpg,oily,True,Korea
+Тонер с гиалуроновой кислотой,Isntree,1520,isntree_toner.jpg,dry,True,Korea
+Солнцезащитный гель с гиалуроновой кислотой,Isntree,1890,isntree_spf.jpg,combo,True,Korea
+Пенка для умывания с содой,Etude House,850,etude_baking.jpg,oily,False,Korea
+Успокаивающая эмульсия SoonJung,Etude House,1420,etude_soonjung.jpg,sensitive,False,Korea
+Сыворотка с бифидобактериями,Manyo,2590,manyo_bifida.jpg,normal,True,Korea
+Крем для лица с керамидами Ato,Illiyoon,1980,illiyoon_cream.jpg,dry,False,Korea
+Гель для умывания с полынью,ROUND LAB,1380,roundlab_mugwort.jpg,sensitive,True,Korea
+Пилинг-гель с витамином С,Missha,1150,missha_peel.jpg,normal,False,Korea
+Ночная восстанавливающая ампула Time Revolution,Missha,2690,missha_ampoule.jpg,dry,False,Korea
+Тонер с экстрактом риса,I'm From,2290,imfrom_rice.jpg,normal,True,Korea
+Медовая смываемая маска,I'm From,2490,imfrom_honey.jpg,dry,True,Korea
+Гель-крем с красной фасолью для жирной кожи,Beauty of Joseon,1580,boj_redbean.jpg,oily,True,Korea
+Сыворотка с прополисом и ниацинамидом,Beauty of Joseon,1440,boj_glow.jpg,combo,True,Korea
+Увлажняющая сыворотка с гиалуроновой кислотой,Art&Fact,750,artfact_ha.jpg,dry,True,Russia
+Пенка для умывания с энзимами и пребиотиками,Icon Skin,820,iconskin_foam.jpg,combo,True,Russia
+Матирующий крем-флюид для проблемной кожи,Aravia Professional,790,aravia_fluid.jpg,oily,True,Russia
+Успокаивающий тоник с пантенолом и ромашкой,Natura Siberica,540,ns_tonic.jpg,sensitive,True,Russia
+Крем для лица с церамидами и скваланом,Don't Touch My Skin,1890,dtms_cream.jpg,dry,True,Russia
+Гель для умывания мягкий бессульфатный,Don't Touch My Skin,1290,dtms_cleanser.jpg,sensitive,True,Russia
+Сыворотка с витамином С 10%,Openface,1990,openface_vitc.jpg,normal,True,Russia
+Крем-гель увлажняющий с алоэ и мочевиной,Гельтек,1350,geltek_cream.jpg,normal,True,Russia
+Очищающий мусс с АНА-кислотами,Librederm,680,librederm_mousse.jpg,oily,False,Russia
+Восстанавливающий бальзам с церамидами,Librederm,1150,librederm_cerafavit.jpg,sensitive,False,Russia
+Тонер увлажняющий с ниацинамидом,Mixit,590,mixit_toner.jpg,combo,True,Russia
+Сыворотка антиоксидантная с ресвератролом,Smorodina,1490,smorodina_serum.jpg,normal,True,Russia
+Крем ночной питательный с маслами,Levrana,650,levrana_night.jpg,dry,True,Russia
+Энзимная пудра для умывания,Icon Skin,920,iconskin_powder.jpg,oily,True,Russia
+Успокаивающий гель после умывания,Черный Жемчуг,390,chz_gel.jpg,all,False,Russia
+Сыворотка с ниацинамидом и цинком,Art&Fact,720,artfact_niacin.jpg,oily,True,Russia
+Крем для лица с мочевиной 10%,Art&Fact,840,artfact_urea.jpg,dry,True,Russia
+Гель-пенка для умывания с муцином улитки,Aravia Professional,760,aravia_gel.jpg,combo,True,Russia
+Маска очищающая с белой глиной и цинком,Aravia Professional,890,aravia_mask.jpg,oily,True,Russia
+Сыворотка с азелаиновой кислотой,Don't Touch My Skin,2190,dtms_azelaic.jpg,combo,True,Russia
+Увлажняющий тоник с эктоином,Don't Touch My Skin,1490,dtms_toner.jpg,sensitive,True,Russia
+Гель для умывания с салициловой кислотой,Openface,1390,openface_cleanser.jpg,oily,True,Russia
+Крем с пребиотиками для барьера кожи,Openface,1850,openface_cream.jpg,sensitive,True,Russia
+Сыворотка антиоксидантная с феруловой кислотой,Гельтек,1790,geltek_serum.jpg,normal,True,Russia
+Гель очищающий для чувствительной кожи,Гельтек,1120,geltek_cleanser.jpg,sensitive,True,Russia
+Тоник балансирующий с цинком,Icon Skin,790,iconskin_tonic.jpg,oily,True,Russia
+Крем-флюид увлажняющий Aqua Recovery,Icon Skin,1050,iconskin_aqua.jpg,combo,True,Russia
+Гидрофильное масло для снятия макияжа,Smorodina,1190,smorodina_oil.jpg,dry,True,Russia
+Твердый крем-баттер для сухой кожи,Smorodina,980,smorodina_butter.jpg,dry,True,Russia
+Сыворотка с пептидами и гиалуроновой кислотой,Levrana,780,levrana_peptide.jpg,normal,True,Russia
+Пенка для умывания с экстрактом ромашки,Levrana,560,levrana_foam.jpg,sensitive,True,Russia
+Облепиховый крем-гель для лица,Natura Siberica,620,ns_oblepikha.jpg,normal,True,Russia
+Северное мыло-детокс для глубокого очищения,Natura Siberica,890,ns_detox.jpg,oily,True,Russia
+Увлажняющий крем Гиалурон Эксперт,Чистая Линия,350,cl_hyaluron.jpg,all,False,Russia
+Мицеллярная вода с экстрактом розы,Чистая Линия,290,cl_micellar.jpg,all,False,Russia
+Крем-актив с ретинолом ночной,Librederm,1320,librederm_retinol.jpg,normal,False,Russia
+Сыворотка с витамином С и пептидами,Mixit,890,mixit_vitc.jpg,combo,True,Russia
+Пилинг-скатка с молочной кислотой,Mixit,640,mixit_peeling.jpg,combo,True,Russia
+Солнцезащитный крем для лица SPF50,Гельтек,1650,geltek_spf.jpg,all,True,Russia
+Увлажняющий мист с термальной водой,Librederm,520,librederm_mist.jpg,all,False,Russia
