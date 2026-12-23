@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход и регистрация — BeautyRootine</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <div class="auth-icon">🌿</div>
+    <h1>Добро пожаловать</h1>
+    <p class="auth-sub">Войдите или создайте профиль BeautyRootine</p>
+
+    <div class="tabs-switch">
+      <button type="button" id="btn-login" class="tab-btn active" onclick="setMode('login')">Вход</button>
+      <button type="button" id="btn-register" class="tab-btn" onclick="setMode('register')">Регистрация</button>
+    </div>
+
+    <form id="auth-form" class="form-stack">
+      <label class="field">
+        <span>Имя пользователя</span>
+        <input id="username" required placeholder="Введите логин" class="input">
+      </label>
+      <label class="field">
+        <span>Пароль</span>
+        <input id="password" type="password" required placeholder="Введите пароль" class="input">
+      </label>
+
+      <p id="error-msg" class="error-banner hidden"></p>
+      <button type="submit" id="submit-btn" class="btn-primary">Войти</button>
+    </form>
+
+    <a href="/" class="back-link">← Вернуться в каталог</a>
+  </div>
+
+  <script>
+    let mode = 'login';
+
+    function setMode(newMode) {
+      mode = newMode;
+      const isLogin = mode === 'login';
+      document.getElementById('btn-login').classList.toggle('active', isLogin);
+      document.getElementById('btn-register').classList.toggle('active', !isLogin);
+      document.getElementById('submit-btn').textContent = isLogin ? 'Войти' : 'Зарегистрироваться';
+      document.getElementById('error-msg').classList.add('hidden');
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errBox = document.getElementById('error-msg');
+      errBox.classList.add('hidden');
+
+      if (mode === 'register') {
+        const regRes = await fetch('/register/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: username, password: password })
+        });
+        if (!regRes.ok) {
+          const err = await regRes.json();
+          if (Array.isArray(err.detail)) {
+            errBox.textContent = err.detail[0].msg.replace('Value error, ', '');
+          } else {
+            errBox.textContent = err.detail || 'Ошибка регистрации';
+          }
+          errBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      const formData = new URLSearchParams();
+      formData.append('username', username);
+      formData.append('password', password);
+
+      const loginRes = await fetch('/login/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData
+      });
+
+      if (!loginRes.ok) {
+        errBox.textContent = 'Неверный логин или пароль';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const data = await loginRes.json();
+      localStorage.setItem('br_token', data.access_token);
+      localStorage.setItem('br_username', username);
+      window.location.href = '/profile';
+    });
+  </script>
+</body>
+</html>

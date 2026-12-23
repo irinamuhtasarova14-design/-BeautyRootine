@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeautyRootine — Осознанный уход</title>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>BeautyRootine</span>
+      </a>
+
+      <nav class="nav">
+        <button type="button" id="tab-catalog" class="nav-btn active" onclick="switchTab('catalog')">Каталог</button>
+        <button type="button" id="tab-favorites" class="nav-btn" onclick="switchTab('favorites')">
+          Избранное <span id="fav-badge" class="badge hidden">0</span>
+        </button>
+      </nav>
+
+      <a id="auth-btn" href="/auth" class="btn-outline">
+        <span id="auth-btn-text">Профиль / Войти</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="hero-and-filters">
+      <section class="hero">
+        <div class="hero-text">
+          <p class="hero-tag">Осознанный уход</p>
+          <h1>Найди свой<br><em>идеальный уход</em></h1>
+          <p>Подбирайте косметику по типу кожи, бюджету и принципам, которые важны для вас.</p>
+        </div>
+        <div class="hero-img">
+          <img src="/static/images/cosrx_snail.jpg" alt="Косметика" onerror="this.style.display='none'">
+        </div>
+      </section>
+
+      <form id="filter-form" class="filters">
+        <label class="field">
+          <span>Тип кожи</span>
+          <select id="f-skin" class="select">
+            <option value="">Все типы кожи</option>
+            <option value="dry">Сухая</option>
+            <option value="oily">Жирная</option>
+            <option value="combo">Комбинированная</option>
+            <option value="sensitive">Чувствительная</option>
+            <option value="normal">Нормальная</option>
+            <option value="all">Для всех типов</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Страна</span>
+          <select id="f-country" class="select">
+            <option value="">Все страны</option>
+            <option value="Korea">Корея</option>
+            <option value="Russia">Россия</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Бюджет до (₽)</span>
+          <input id="f-budget" type="number" min="0" placeholder="Не ограничен" class="input">
+        </label>
+
+        <label class="checkbox-label">
+          <input id="f-ethical" type="checkbox">
+          <span>Cruelty-Free</span>
+        </label>
+
+        <button type="submit" class="btn-primary">Подобрать уход</button>
+      </form>
+    </div>
+
+    <section>
+      <div class="catalog-header">
+        <div>
+          <h2 id="section-title">Каталог средств</h2>
+          <p id="results-count" class="results-count">Загрузка...</p>
+        </div>
+        <label class="field" style="flex-direction: row; align-items: center;">
+          <span>Сортировка:</span>
+          <select id="sort-select" onchange="renderProducts()" class="select">
+            <option value="recommended">Рекомендуем</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="products-grid" class="grid"></div>
+
+      <div id="empty-state" class="empty-box hidden">
+        <h3>Средства не найдены</h3>
+        <p style="margin: 8px 0 16px; color: var(--muted);">Попробуйте изменить параметры подбора или сбросить фильтры.</p>
+        <button type="button" onclick="resetFilters()" class="btn-outline">Сбросить фильтры</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="product-modal" class="modal-overlay hidden" onclick="closeModalOnBg(event)">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-img-box">
+        <img id="modal-img" src="" alt="">
+      </div>
+      <div class="modal-info">
+        <div>
+          <p id="modal-brand" class="card-brand"></p>
+          <h2 id="modal-title" style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.15; margin-top: 6px;"></h2>
+          <div id="modal-tags" class="tags" style="margin-top: 16px;"></div>
+        </div>
+        <div>
+          <div id="modal-price" style="font-size: 26px; font-weight: 800; margin-bottom: 16px;"></div>
+          <button type="button" id="modal-fav-btn" class="btn-primary" style="width: 100%;">В избранное</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>

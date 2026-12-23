@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой профиль — BeautyRootine</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>BeautyRootine</span>
+      </a>
+      <a href="/" class="btn-outline">← В каталог</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="profile-header">
+      <p class="hero-tag">Личный кабинет</p>
+      <h1>Мой профиль</h1>
+    </div>
+
+    <div class="profile-grid">
+      <aside class="profile-box">
+        <div id="avatar-letter" class="avatar-circle">U</div>
+        <h3 id="profile-name" style="font-size: 20px; font-weight: 800;">Пользователь</h3>
+        <p id="saved-summary" style="color: var(--muted); font-size: 14px; margin: 4px 0 20px;">Сохранено средств: 0</p>
+        <button type="button" onclick="logout()" class="btn-outline">Выйти из аккаунта</button>
+      </aside>
+
+      <section>
+        <div style="margin-bottom: 18px;">
+          <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1.1;">Моя косметичка (Избранное)</h2>
+          <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">Средства, которые вы отметили сердечком в каталоге.</p>
+        </div>
+
+        <div id="profile-favorites-grid" class="grid" style="grid-template-columns: repeat(3, 1fr);"></div>
+
+        <div id="profile-empty" class="empty-box hidden">
+          <h3>В избранном пока пусто</h3>
+          <p style="margin: 8px 0 16px; color: var(--muted);">Перейдите в каталог, подберите уход под ваш тип кожи и нажмите на сердечко.</p>
+          <a href="/" class="btn-outline">Подобрать уход</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('br_token');
+    const username = localStorage.getItem('br_username');
+    if (!token) {
+      window.location.href = '/auth';
+    } else {
+      document.getElementById('profile-name').textContent = username;
+      document.getElementById('avatar-letter').textContent = username.slice(0, 1).toUpperCase();
+    }
+
+    function logout() {
+      localStorage.removeItem('br_token');
+      localStorage.removeItem('br_username');
+      window.location.href = '/';
+    }
+
+    const skinLabels = {
+      dry: 'Сухая', oily: 'Жирная', combo: 'Комбинированная',
+      sensitive: 'Чувствительная', normal: 'Нормальная', all: 'Для всех типов'
+    };
+    const countryLabels = { Korea: 'Корея', Russia: 'Россия' };
+    const tones = ['#dce1d6', '#ece0d1', '#e0e6da', '#e1d8d9'];
+
+    let favorites = JSON.parse(localStorage.getItem('br_favorites') || '[]');
+    let allProducts = [];
+
+    async function loadProfileFavorites() {
+      const res = await fetch('/products/');
+      allProducts = await res.json();
+      renderProfileFavorites();
+    }
+
+    function removeFromFavorites(id) {
+      favorites = favorites.filter(item => item !== id);
+      localStorage.setItem('br_favorites', JSON.stringify(favorites));
+      renderProfileFavorites();
+    }
+
+    function renderProfileFavorites() {
+      const savedList = allProducts.filter(p => favorites.includes(p.id));
+      document.getElementById('saved-summary').textContent = `Сохранено средств: ${savedList.length}`;
+
+      const grid = document.getElementById('profile-favorites-grid');
+      const empty = document.getElementById('profile-empty');
+      grid.innerHTML = '';
+
+      if (savedList.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      savedList.forEach((p, idx) => {
+        const article = document.createElement('article');
+        article.className = 'card';
+
+        const topDiv = document.createElement('div');
+        const imgBox = document.createElement('div');
+        imgBox.className = 'card-img';
+        imgBox.style.backgroundColor = tones[idx % tones.length];
+
+        const brandStub = document.createElement('span');
+        brandStub.textContent = p.brand;
+        imgBox.appendChild(brandStub);
+
+        if (p.picture) {
+          const img = document.createElement('img');
+          img.src = p.picture.startsWith('http') ? p.picture : '/static/images/' + p.picture;
+          img.alt = p.name;
+          img.onerror = function () { this.remove(); };
+          imgBox.appendChild(img);
+        }
+
+        const favBtn = document.createElement('button');
+        favBtn.type = 'button';
+        favBtn.className = 'fav-btn';
+        favBtn.title = 'Убрать из избранного';
+        favBtn.textContent = '♥';
+        favBtn.onclick = function () { removeFromFavorites(p.id); };
+        imgBox.appendChild(favBtn);
+
+        const bodyDiv = document.createElement('div');
+        bodyDiv.className = 'card-body';
+
+        const brandP = document.createElement('p');
+        brandP.className = 'card-brand';
+        brandP.textContent = `${p.brand} • ${countryLabels[p.country] || p.country}`;
+
+        const titleH3 = document.createElement('h3');
+        titleH3.className = 'card-title';
+        titleH3.textContent = p.name;
+
+        bodyDiv.append(brandP, titleH3);
+        topDiv.append(imgBox, bodyDiv);
+
+        const footerDiv = document.createElement('div');
+        footerDiv.className = 'card-footer';
+
+        const tagsDiv = document.createElement('div');
+        tagsDiv.className = 'tags';
+
+        const skinSpan = document.createElement('span');
+        skinSpan.className = 'tag';
+        skinSpan.textContent = skinLabels[p.skin_type] || p.skin_type;
+        tagsDiv.appendChild(skinSpan);
+
+        if (p.cruelty_free) {
+          const cfSpan = document.createElement('span');
+          cfSpan.className = 'tag';
+          cfSpan.textContent = 'Cruelty-Free';
+          tagsDiv.appendChild(cfSpan);
+        }
+
+        const priceDiv = document.createElement('div');
+        priceDiv.className = 'card-price';
+        priceDiv.textContent = p.price.toLocaleString('ru-RU') + ' ₽';
+
+        footerDiv.append(tagsDiv, priceDiv);
+        article.append(topDiv, footerDiv);
+        grid.appendChild(article);
+      });
+    }
+
+    loadProfileFavorites();
+  </script>
+</body>
+</html>
