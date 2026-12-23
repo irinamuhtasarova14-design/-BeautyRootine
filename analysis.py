@@ -129,7 +129,7 @@ plt.figure(figsize=(8.5, 4.5))
 plt.hist(df_products['price'], bins=6, color='skyblue', edgecolor='black', alpha=0.85)
 plt.axvline(median_price, color='red', linestyle='--', linewidth=2, label=f'Медианная цена: {int(median_price)} руб.')
 
-plt.title('Распределение цен косметических средств в каталоге сервиса (N = 30)', fontweight='bold')
+plt.title('Распределение цен косметических средств в каталоге сервиса (N = 80)', fontweight='bold')
 plt.xlabel('Цена товара, руб.')
 plt.ylabel('Количество товаров, шт.')
 plt.grid(axis='y', linestyle='--', alpha=0.6)
