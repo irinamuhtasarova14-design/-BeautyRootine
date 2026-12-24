@@ -1,4 +1,6 @@
-from typing import List
+import requests
+
+from typing import List, Optional
 from sqlalchemy.orm import Session
 
 import models
@@ -36,3 +38,13 @@ class ProductService:
             query = query.filter(models.Product.country == filter_dto.country)
 
         return query.all()
+
+    def get_usd_rate(self) -> Optional[float]:
+        try:
+            response = requests.get("https://cbr-xml-daily.ru/daily_json.js", timeout=5)
+            response.raise_for_status()
+            data = response.json()
+            return round(data["Valute"]["USD"]["Value"],2)
+        except Exception as e:
+            print(f"Ошибка получения курса валют:{e}")
+            return None

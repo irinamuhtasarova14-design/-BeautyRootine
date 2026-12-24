@@ -12,6 +12,20 @@ const tones = ['#dce1d6', '#ece0d1', '#e0e6da', '#e1d8d9'];
 let allProducts = [];
 let currentTab = 'catalog';
 let favorites = JSON.parse(localStorage.getItem('br_favorites') || '[]');
+let usdRate = null;
+
+async function loadExchangeRate() {
+  try {
+    const res = await fetch('/products/exchange-rate');
+    if (res.ok) {
+      const data = await res.json();
+      usdRate = data.rate_rub;
+    }
+  } catch (e) {
+    console.log('Не удалось загрузить курс валют');
+  }
+}
+loadExchangeRate();
 
 if (localStorage.getItem('br_token')) {
   document.getElementById('auth-btn').href = '/profile';
@@ -204,7 +218,10 @@ function openModal(p) {
 
   document.getElementById('modal-brand').textContent = `${p.brand} • ${countryLabels[p.country] || p.country}`;
   document.getElementById('modal-title').textContent = p.name;
-  document.getElementById('modal-price').textContent = p.price.toLocaleString('ru-RU') + ' ₽';
+  const rateHint = usdRate
+    ? ` <span style="font-size: 13px; font-weight: 500; color: var(--muted);">(≈ $${(p.price / usdRate).toFixed(1)} по курсу ЦБ: ${usdRate} ₽)</span>`
+    : '';
+  document.getElementById('modal-price').innerHTML = p.price.toLocaleString('ru-RU') + ' ₽' + rateHint;
 
   const tagsBox = document.getElementById('modal-tags');
   tagsBox.innerHTML = `<span class="tag">${skinLabels[p.skin_type] || p.skin_type}</span>`;

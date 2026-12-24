@@ -35,3 +35,11 @@ def filter_products(
     )
     service = ProductService(db)
     return service.get_filtered_products(filter_dto)
+
+@router.get("/exchange-rate")
+def get_exchange_rate(db: Session = Depends(get_db)):
+    service = ProductService(db)
+    usd_to_rub = service.get_usd_rate()
+    if usd_to_rub is None:
+        return {"currency": "USD", "rate_rub": None, "status": "unavailable"}
+    return {"currency": "USD", "rate_rub": usd_to_rub, "source": "ЦБ РФ (cbr-xml-daily.ru)"}
