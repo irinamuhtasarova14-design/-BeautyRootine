@@ -8,6 +8,12 @@ const skinLabels = {
 };
 const countryLabels = { Korea: 'Корея', Russia: 'Россия' };
 const tones = ['#dce1d6', '#ece0d1', '#e0e6da', '#e1d8d9'];
+const isLoggedIn = Boolean(localStorage.getItem('br_token'));
+
+if (isLoggedIn) {
+  document.getElementById('auth-btn').href = '/profile';
+  document.getElementById('auth-btn-text').textContent = localStorage.getItem('br_username') || 'Профиль';
+}
 
 let allProducts = [];
 let currentTab = 'catalog';
@@ -27,9 +33,39 @@ async function loadExchangeRate() {
 }
 loadExchangeRate();
 
-if (localStorage.getItem('br_token')) {
-  document.getElementById('auth-btn').href = '/profile';
-  document.getElementById('auth-btn-text').textContent = localStorage.getItem('br_username') || 'Профиль';
+function showAuthToast(message) {
+  let toast = document.getElementById('auth-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'auth-toast';
+    toast.style.cssText = `
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #273A2D;
+      color: #F8F6F1;
+      padding: 14px 20px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      z-index: 999;
+    `;
+    document.body.appendChild(toast);
+  }
+
+  toast.innerHTML = `
+    <span>${message}</span>
+    <a href="/auth" style="background: #F8F6F1; color: #273A2D; padding: 6px 14px; border-radius: 8px; font-weight: 700; text-decoration: none;">Войти</a>
+  `;
+  toast.style.display = 'flex';
+
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 4500);
 }
 
 async function loadProducts() {
@@ -50,6 +86,11 @@ async function loadProducts() {
 }
 
 function toggleFavorite(id) {
+  if (!isLoggedIn) {
+    showAuthToast('Сначала авторизуйтесь, чтобы добавлять в избранное');
+    return;
+  }
+
   if (favorites.includes(id)) {
     favorites = favorites.filter(item => item !== id);
   } else {
@@ -60,6 +101,11 @@ function toggleFavorite(id) {
 }
 
 function switchTab(tab) {
+  if (tab === 'favorites' && !isLoggedIn) {
+    showAuthToast('Сначала авторизуйтесь, чтобы открыть избранное');
+    return;
+  }
+
   currentTab = tab;
   const isCat = tab === 'catalog';
   document.getElementById('hero-and-filters').style.display = isCat ? 'block' : 'none';
@@ -70,7 +116,7 @@ function switchTab(tab) {
 }
 
 function createCardElement(p, idx) {
-  const isSaved = favorites.includes(p.id);
+  const isSaved = isLoggedIn && favorites.includes(p.id);
   const article = document.createElement('article');
   article.className = 'card';
   article.onclick = function () { openModal(p); };
@@ -161,7 +207,7 @@ function getActiveFiltersText() {
 function renderProducts() {
   const badge = document.getElementById('fav-badge');
   badge.textContent = favorites.length;
-  badge.classList.toggle('hidden', favorites.length === 0);
+  badge.classList.toggle('hidden', !isLoggedIn || favorites.length === 0);
 
   let list = currentTab === 'favorites'
     ? allProducts.filter(p => favorites.includes(p.id))
@@ -231,6 +277,10 @@ function openModal(p) {
 
   const favBtn = document.getElementById('modal-fav-btn');
   const updateModalBtn = () => {
+    if (!isLoggedIn) {
+      favBtn.textContent = '♡ Войти, чтобы добавить в избранное';
+      return;
+    }
     const isSaved = favorites.includes(p.id);
     favBtn.textContent = isSaved ? '♥ Убрать из избранного' : '♡ Добавить в избранное';
   };
@@ -263,3 +313,4 @@ document.getElementById('filter-form').addEventListener('submit', async function
 });
 
 loadProducts();
+
